@@ -14,6 +14,11 @@ class QuantityTests(unittest.TestCase):
         self.assertEqual(parse_quantity('42'), 42)
         self.assertEqual(parse_quantity(7), 7)
 
+    def test_zero_and_empty(self) -> None:
+        self.assertEqual(parse_quantity('0x0'), 0)
+        with self.assertRaises(ValueError):
+            parse_quantity('')
+
     def test_rejects_negative(self) -> None:
         with self.assertRaises(ValueError):
             parse_quantity(-1)
